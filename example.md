@@ -5,7 +5,7 @@ end
 
 if tracker_id != 7 and tracker_id != 8 and due_date.nil? and !parent_issue_id.nil?
     vpis = Issue.find_by_id(parent_issue_id)
-    while vpis.due_date.nil? and !vpis.parent.id.nil? do
+    while vpis.due_date.nil? and !vpis.parent.nil? and !vpis.parent.id.nil? do
         vpis = Issue.find_by_id(vpis.parent.id)
     end
     if !vpis.due_date.nil?
